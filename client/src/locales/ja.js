@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -55,7 +56,10 @@ export default {
       daysDelayed: '遅延日数',
       priority: '優先度',
       unitsShort: '単位不足',
-      days: '日'
+      days: '日',
+      actions: '操作',
+      createPO: '発注書を作成',
+      viewPO: '発注書を表示'
     },
     topProducts: {
       title: '収益別トップ製品',
@@ -69,6 +73,40 @@ export default {
       firstOrder: '初回注文',
       inStock: '在庫あり',
       lowStock: '在庫僅少'
+    }
+  },
+
+  // Purchase orders
+  purchaseOrder: {
+    createTitle: '発注書の作成',
+    viewTitle: '発注書の詳細',
+    item: '品目',
+    orderId: '注文ID',
+    shortage: '不足数',
+    units: '単位',
+    supplierName: '仕入先名',
+    quantity: '数量',
+    unitCost: '単価 (USD)',
+    totalCost: '合計金額',
+    expectedDelivery: '納期予定日',
+    notes: '備考',
+    notesPlaceholder: '仕入先への備考（任意）',
+    poId: '発注番号',
+    status: 'ステータス',
+    createdDate: '作成日',
+    submit: '発注書を作成',
+    submitting: '作成中...',
+    loading: '発注書を読み込み中...',
+    loadError: '発注書の読み込みに失敗しました',
+    createError: '発注書の作成に失敗しました',
+    close: '閉じる',
+    cancel: 'キャンセル',
+    errors: {
+      supplierRequired: '仕入先名は必須です',
+      quantityInvalid: '数量は1以上の整数で入力してください',
+      unitCostInvalid: '単価は0より大きい値を入力してください',
+      dateRequired: '納期予定日は必須です',
+      datePast: '納期予定日に過去の日付は指定できません'
     }
   },
 
@@ -126,6 +164,13 @@ export default {
       status: 'ステータス',
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
+    },
+    submittedOrders: {
+      title: '送信済み補充発注',
+      empty: 'まだ補充発注は送信されていません。',
+      submittedDate: '送信日',
+      leadTime: 'リードタイム',
+      days: '{count}日'
     }
   },
 
@@ -188,6 +233,40 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '予算を設定し、予測不足数が最も大きい品目を補充します',
+    budget: '利用可能な予算',
+    budgetHint: 'スライダーをドラッグして補充に使える金額を設定してください',
+    allocated: '割当額',
+    remaining: '残額',
+    itemsToRestock: '補充品目数',
+    recommendations: '推奨補充品目',
+    noRecommendations: '選択したフィルターで補充が必要な品目はありません。',
+    increaseBudget: '推奨を表示するには予算を増やしてください。',
+    placeOrder: '発注する',
+    placing: '発注中...',
+    orderPlaced: '注文 {orderNumber} を送信しました。予定配達日: {date}（{days}日）',
+    viewOrders: '注文で表示',
+    orderFailed: '発注に失敗しました',
+    loadFailed: '推奨の読み込みに失敗しました',
+    partial: '一部',
+    days: '{count}日',
+    table: {
+      sku: 'SKU',
+      itemName: '品目名',
+      category: 'カテゴリ',
+      warehouse: '倉庫',
+      trend: 'トレンド',
+      shortfall: '不足数',
+      quantity: '発注数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -206,7 +285,8 @@ export default {
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
-    adequate: '適量'
+    adequate: '適量',
+    submitted: '送信済み'
   },
 
   // Trends

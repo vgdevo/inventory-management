@@ -22,6 +22,9 @@
           <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
             {{ t('nav.demandForecast') }}
           </router-link>
+          <router-link to="/restocking" :class="{ active: $route.path === '/restocking' }">
+            {{ t('nav.restocking') }}
+          </router-link>
           <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
             Reports
           </router-link>
@@ -162,6 +165,17 @@ export default {
 </script>
 
 <style>
+:root {
+  /* Height of the sticky top nav; FilterBar sticks right below it */
+  --nav-height: 70px;
+}
+
+@media (max-width: 1400px) {
+  :root {
+    --nav-height: 112px;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -197,7 +211,7 @@ body {
   display: flex;
   align-items: center;
   padding: 0 2rem;
-  height: 70px;
+  height: var(--nav-height);
 }
 
 .nav-container > .nav-tabs {
@@ -209,10 +223,16 @@ body {
   margin-right: 1rem;
 }
 
+.nav-container > .language-switcher,
+.nav-container > .profile-menu {
+  flex-shrink: 0;
+}
+
 .logo {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .logo h1 {
@@ -233,9 +253,20 @@ body {
 .nav-tabs {
   display: flex;
   gap: 0.25rem;
+  /* Let the tab strip shrink and scroll on its own instead of
+     pushing the whole page into horizontal scroll */
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-tabs a {
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 0.625rem 1.25rem;
   color: #64748b;
   text-decoration: none;
@@ -254,6 +285,49 @@ body {
 .nav-tabs a.active {
   color: #2563eb;
   background: #eff6ff;
+}
+
+@media (max-width: 1640px) {
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .nav-tabs a {
+    padding: 0.625rem 0.75rem;
+  }
+}
+
+/* Narrow windows: put the tabs on their own row under the logo so every
+   tab stays visible instead of being cut off */
+@media (max-width: 1400px) {
+  .nav-container {
+    flex-wrap: wrap;
+    align-content: stretch;
+  }
+
+  .nav-container > .logo,
+  .nav-container > .language-switcher,
+  .nav-container > .profile-menu {
+    height: 64px;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-container > .language-switcher {
+    margin-left: auto;
+  }
+
+  .nav-container > .nav-tabs {
+    order: 3;
+    flex-basis: 100%;
+    height: 48px;
+    align-items: center;
+    margin: 0;
+  }
 }
 
 .nav-tabs a.active::after {
